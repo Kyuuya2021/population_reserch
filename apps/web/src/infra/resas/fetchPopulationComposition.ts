@@ -65,6 +65,10 @@ export type FetchPopulationComparisonResult = z.infer<typeof fetchPopulationComp
  * @throws HTTPエラーが発生した場合にエラーメッセージをthrowします
  */
 export async function fetchPopulationComposition(prefCode: PrefCode) {
+  if (!env.RESAS_API_KEY) {
+    throw new Error('RESAS_API_KEY is not configured. Please set the RESAS_API_KEY environment variable.');
+  }
+  
   prefCodeSchema.parse(prefCode);
   const res = await fetch(
     `https://yumemi-frontend-engineer-codecheck-api.vercel.app/api/v1/population/composition/perYear?prefCode=${prefCode}`,

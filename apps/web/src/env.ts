@@ -17,7 +17,7 @@ export const env = createEnv({
     NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
     VERCEL_URL: z.string().optional(),
     PORT: z.coerce.number().optional().default(3000),
-    RESAS_API_KEY: z.string().min(1),
+    RESAS_API_KEY: z.string().optional(),
   },
   client: {
     // example:

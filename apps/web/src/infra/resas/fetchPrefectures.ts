@@ -33,6 +33,10 @@ export type FetchPrefecturesResult = {
  * @throws HTTPエラーが発生した場合にエラーメッセージをthrowします
  */
 export async function fetchPrefectures(): Promise<FetchPrefecturesResult> {
+  if (!env.RESAS_API_KEY) {
+    throw new Error('RESAS_API_KEY is not configured. Please set the RESAS_API_KEY environment variable.');
+  }
+  
   const res = await fetch(`https://yumemi-frontend-engineer-codecheck-api.vercel.app/api/v1/prefectures`, {
     headers: {
       'X-API-KEY': env.RESAS_API_KEY,

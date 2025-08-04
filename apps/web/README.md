@@ -1,9 +1,21 @@
 ## Getting Started
 
-First, run the development server:
+### 1. RESAS API Key Setup
+
+This application requires a RESAS API key to fetch population data. Follow these steps to get your API key:
+
+1. Visit [RESAS API Portal](https://opendata.resas-portal.go.jp/)
+2. Register for an account and get your API key
+3. Create a `.env.local` file in the `apps/web` directory with the following content:
 
 ```bash
-yarn dev
+RESAS_API_KEY=your_resas_api_key_here
+```
+
+### 2. Run the Development Server
+
+```bash
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
